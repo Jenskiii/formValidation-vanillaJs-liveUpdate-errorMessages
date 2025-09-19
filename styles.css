@@ -1,0 +1,193 @@
+@font-face {
+  font-family: "Karla";
+  src: url("assets/fonts/Karla-VariableFont_wght.ttf") format("truetype");
+  font-weight: 400 700;
+}
+
+:root {
+  --pale-green: hsl(148, 38%, 91%);
+  --green: hsl(169, 82%, 27%);
+  --dark-green: hsl(169, 82%, 17%);
+  --red: hsl(0, 66%, 54%);
+  --white: hsl(0, 0%, 100%);
+  --light-teal: hsl(186, 15%, 59%);
+  --dark-teal: hsl(187, 24%, 22%);
+
+  --ff-base: "Karla", sans-serif;
+}
+
+/* RESET */
+@layer reset {
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+    margin: 0;
+  }
+
+  body {
+    accent-color: var(--green);
+    font-size: 1rem;
+    font-family: var(--ff-base);
+    line-height: 1.6;
+    background-color: var(--pale-green);
+  }
+
+  h1,
+  h2,
+  p {
+    margin-block: 0;
+  }
+
+  input,
+  button,
+  textarea {
+    font: inherit;
+  }
+}
+
+/* LAYOUT */
+@layer layout {
+  /* span item over full length */
+  .span-all {
+    grid-column: 1 /-1;
+  }
+}
+
+/* COMPONENTS */
+@layer components {
+  /* form */
+  @layer form {
+    .contact {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 1rem;
+      max-inline-size: 700px;
+      margin: 5rem auto 0 auto;
+    }
+    form {
+      display: grid;
+      gap: 1rem;
+
+      /* large screens */
+      @media (width > 500px) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .form-group {
+      display: grid;
+      /* prevents input from growing when error msg pops up */
+      grid-auto-rows: min-content;
+    }
+
+    fieldset {
+      padding: 0;
+      border: 0;
+
+      display: grid;
+      /* takes values from parent */
+      gap: inherit;
+      grid-template-columns: inherit;
+    }
+
+    /* adds * to required labels for legend in fieldset */
+    fieldset:has([required]) legend,
+    /* adds * to required labels in form-group, but not for radio buttton */
+    .form-group:has(:not([type="radio"])[required]) label {
+      display: flex;
+      gap: 1ch;
+
+      &::after {
+        content: "*";
+        color: var(--green);
+      }
+    }
+
+    input,
+    textarea,
+    .form-group:has([type="radio"]) {
+      border: 1px solid var(--dark-teal);
+      border-radius: 6px;
+      padding: 0.75em 1.5em;
+
+      &:focus-visible {
+        outline-color: var(--green);
+      }
+    }
+
+    textarea {
+      resize: none;
+      box-sizing: content-box;
+      /* makes 3 lines high */
+      height: 3lh;
+    }
+    /* radio buttons */
+    .form-group:has([type="radio"]:checked) {
+      background: var(--pale-green);
+      border-color: var(--green);
+    }
+
+    /*                                              */
+    /* makes whole area of radio button click-able */
+    /*                                            */
+    .form-group:has([type="radio"]) {
+      position: relative;
+
+      label::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+      }
+    }
+    .form-group:has([type="radio"], [type="checkbox"]) {
+      display: flex;
+      gap: 1ch;
+    }
+    [type="radio"],
+    [type="checkbox"] {
+      width: 1rem;
+    }
+  }
+
+  .form-group:has([type="radio"]) label,
+  .form-group:has([type="checkbox"]) label,
+  button {
+    cursor: pointer;
+  }
+
+  button {
+    background: var(--green);
+    color: var(--white);
+    border: 0;
+    padding: 0.75em 1.5em;
+    border-radius: 6px;
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--dark-teal);
+    }
+  }
+
+  /* form invalid */
+  input:user-invalid,
+  textarea:user-invalid {
+    border-color: var(--red);
+    outline-color: var(--red);
+    color: var(--red);
+  }
+
+  .error-message {
+    color: var(--red);
+  }
+  .error-message:empty {
+    display: none;
+  }
+
+  /* form valid */
+  input:user-valid,
+  textarea:user-valid {
+    border-color: var(--green);
+    outline-color: var(--green);
+    color: var(--dark-green);
+  }
+}

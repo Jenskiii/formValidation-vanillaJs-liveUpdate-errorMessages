@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <script src="form.js" defer></script>
+  <title>Contact form</title>
+
+</head>
+
+<body>
+
+  <main class="contact">
+    <h1>Contact Us</h1>
+
+    <!-- FORM -->
+    <form novalidate>
+      <!-- fname -->
+      <div class="form-group">
+        <label for="fname">First Name</label>
+        <input type="text" id="fname" name="first_name" placeholder="John" required>
+        <span class="error-message" aria-live="polite"></span>
+      </div>
+      <!-- lname -->
+      <div class="form-group">
+        <label for="lname">Last Name</label>
+        <input type="text" id="lname" name="last_name" placeholder="Doe" required>
+        <span class="error-message" aria-live="polite"></span>
+      </div>
+
+      <!-- email -->
+      <div class="form-group | span-all">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" data-error="Please enter a valid email address"
+          placeholder="Email@example.com" required>
+        <span class="error-message" aria-live="polite"></span>
+      </div>
+
+      <!-- password -->
+      <div class="form-group | span-all">
+        <label for="email">Password</label>
+        <input minlength="8" type="password" id="password" name="password"
+          data-error="Password must be atleast 8 characters" placeholder="******" required>
+        <span class="error-message" aria-live="polite"></span>
+      </div>
+
+      <!-- radio buttons -->
+      <fieldset class="span-all">
+        <legend>Query Type</legend>
+        <div class="form-group">
+          <input type="radio" id="general" name="query" value="General Enquiry" required>
+          <label for="general">General Enquiry</label>
+        </div>
+        <div class="form-group">
+          <input type="radio" id="support" name="query" value="Support Request" required>
+          <label for="support">Support Request</label>
+        </div>
+        <span class="error-message" aria-live="polite"></span>
+      </fieldset>
+
+      <!-- message -->
+      <div class="form-group | span-all">
+        <label for="message">Message</label>
+        <textarea name="message" id="message" placeholder="Hello, I wanted to ask you about..." required></textarea>
+        <span class="error-message" aria-live="polite"></span>
+      </div>
+
+      <!-- checkbox -->
+      <div class="form-group  | span-all">
+        <input type="checkbox" id="consent" name="consent" data-error="Must consent before sumbitting" required>
+        <label for="consent">I consent to being contacted by the team</label>
+        <span class="error-message" aria-live="polite"></span>
+      </div>
+
+      <button class="span-all" type="submit">Submit</button>
+    </form>
+  </main>
+
+</body>
+
+</html>
